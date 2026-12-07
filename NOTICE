@@ -5,7 +5,7 @@
   @deepseek-ai/dsh-plugin-market
   @deepseek-ai/dsh-client-ui-plugin-market
 
-预置索引源：https://fan-geo.com:8443/plugins/index.json
+预置索引源：https://fan-geo.com/private-idx-c313ab939797161134412515e07558ebd4ae6fc0/index.json
 该源由鱼鱼自建并自负可用性（不是 DSH 官方源，也不是第三方公共源）。0.2.1 预置的是不带端口的地址，站点 443 关闭后学员读不到索引源；0.2.2 改为带端口形式。自查方法见 README。
 
 ---

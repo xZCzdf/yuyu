@@ -6,7 +6,7 @@
       name: "@deepseek-ai/dsh-plugin-market"
       config:
         indexes:
-          - https://fan-geo.com:8443/plugins/index.json
+          - https://fan-geo.com/private-idx-c313ab939797161134412515e07558ebd4ae6fc0/index.json
         fetchTimeoutMs: 15000
         maxBytes: 134217728
         cacheTtlMs: 600000

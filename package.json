@@ -1,7 +1,7 @@
 {
   "name": "@yuyu/plugin-market",
-  "version": "0.2.8",
-  "description": "鱼鱼市场：独立自有的 DSH 插件市场入口（预置鱼鱼索引源 fan-geo.com:8443，依赖已内联，内联版本与宿主 0.2.2-rc.5 对齐；该预置源是鱼鱼自己的源，可用性由鱼鱼负责）",
+  "version": "0.2.9",
+  "description": "鱼鱼市场：独立自有的 DSH 插件市场入口（预置鱼鱼索引源 fan-geo.com，依赖已内联，内联版本与宿主 0.2.2-rc.5 对齐；该预置源是鱼鱼自己的源，可用性由鱼鱼负责）",
   "license": "Apache-2.0",
   "author": {
     "name": "NOT_VERIFIED: 待主人确认主体名称",

@@ -1,0 +1,18 @@
+# 鱼鱼插件市场：挂 DSH 原生市场行 + 鱼鱼自己的「鱼鱼市场」页。
+# 不挂 plugin-manager（DSH 自带，重复挂会产生两条安装通道）；
+# 不含任何自动安装/轮询逻辑（安装与更新都是学员在页面上逐个确认）。
+- insert:
+    - id: plugin-market
+      name: "@deepseek-ai/dsh-plugin-market"
+      config:
+        indexes:
+          - https://fan-geo.com:8443/plugins/index.json
+        fetchTimeoutMs: 15000
+        maxBytes: 134217728
+        cacheTtlMs: 600000
+    - id: ui-plugin-market
+      name: "@deepseek-ai/dsh-client-ui-plugin-market"
+    # 「鱼鱼市场」独立页：本包的浏览器半，与上面的「发现」并列、互不覆盖。
+    # 一个包只许被这一条命名一次（去重判据见 README-HANDOFF）。
+    - id: yuyu-market-ui
+      name: "@yuyu/plugin-market"

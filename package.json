@@ -1,0 +1,59 @@
+{
+  "name": "@yuyu/plugin-market",
+  "version": "0.2.8",
+  "description": "鱼鱼市场：独立自有的 DSH 插件市场入口（预置鱼鱼索引源 fan-geo.com:8443，依赖已内联，内联版本与宿主 0.2.2-rc.5 对齐；该预置源是鱼鱼自己的源，可用性由鱼鱼负责）",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "NOT_VERIFIED: 待主人确认主体名称",
+    "url": "https://fan-geo.com"
+  },
+  "homepage": "https://fan-geo.com",
+  "repository": {
+    "type": "git",
+    "url": "https://fan-geo.com/plugins-git/yuyu-plugin-market.git"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "yuyu-bot",
+    "plugin-market",
+    "鱼鱼 Bot"
+  ],
+  "private": false,
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "lib/",
+    "AUTHORSHIP.md",
+    "WARNING-AI.md"
+  ],
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh-plugin-market": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-client-ui-plugin-market": "0.2.2-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  },
+  "bundledDependencies": true
+}

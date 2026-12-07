@@ -1,0 +1,17 @@
+鱼鱼插件市场 0.2.2 —— 客户端入口 bundle
+
+本包不含市场实现代码，只提供一份 cordis.patch.yml，把 DSH 原生 plugin-market 行挂起来，并把索引源预置成鱼鱼自己的源。
+上游代码版权见依赖包各自的 LICENSE/NOTICE：
+  @deepseek-ai/dsh-plugin-market
+  @deepseek-ai/dsh-client-ui-plugin-market
+
+预置索引源：https://fan-geo.com:8443/plugins/index.json
+该源由鱼鱼自建并自负可用性（不是 DSH 官方源，也不是第三方公共源）。0.2.1 预置的是不带端口的地址，站点 443 关闭后学员读不到索引源；0.2.2 改为带端口形式。自查方法见 README。
+
+---
+[YUYU Bot 署名与著作权追加声明｜只追加不覆盖上方原文]
+作者 / 权利方：NOT_VERIFIED: 待主人确认主体名称
+官方网站：https://fan-geo.com
+品牌标识：鱼鱼 Bot（未注册商标，不使用注册商标标记）
+著作权口径：本包我方自有手写源码（lib/index.js、lib/client.js，零编译步骤、无外部前端框架依赖）及原创文案与美术作品，自创作完成即产生著作权，登记与否不影响权利存在。上方所列上游依赖包仍归各自原权利人所有。
+禁止行为与权威全文：未经权利人书面授权，禁止改品牌标识、删改治理与权属文件、换皮再分发或用于未经授权的模型训练；完整条款见 AUTHORSHIP.md 与 WARNING-AI.md。本包实行一包一码与包外台账离线溯源，零后台上报。

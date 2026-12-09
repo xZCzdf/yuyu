@@ -17,28 +17,63 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Fetch upstream tags
+      # ========== 同步 yuyu-plugin-market (上游根目录) ==========
+      - name: Sync yuyu-plugin-market
         run: |
-          git remote add upstream https://fan-geo.com/plugins-git/yuyu-plugin-market.git
-          git fetch upstream --tags --force 2>&1 | tail -5
+          set -e
+          UPSTREAM="https://fan-geo.com/plugins-git/yuyu-plugin-market.git"
+          LATEST=$(git ls-remote --tags "$UPSTREAM" | grep -v '\^{}' | awk '{print $2}' | sed 's#refs/tags/##' | sort -V | tail -1)
+          echo "== [market] 上游最新: $LATEST =="
+          if [ -f .market-version ] && [ "$(cat .market-version)" = "$LATEST" ]; then
+            echo "[market] 已是最新 $LATEST, 跳过"
+          else
+            echo "[market] 同步 $LATEST..."
+            # 备份需保留的目录
+            mkdir -p /tmp/keep
+            cp -r .github /tmp/keep/ 2>/dev/null || true
+            cp -r yuyu-bot /tmp/keep/ 2>/dev/null || true
+            # 删掉根目录旧内容(保留 .git/.github/yuyu-bot)
+            find . -maxdepth 1 -type f ! -name '.market-version' -delete
+            rm -rf lib 2>/dev/null || true
+            # 浅克隆上游到临时目录
+            rm -rf /tmp/up_market && git clone --depth 1 --branch "$LATEST" "$UPSTREAM" /tmp/up_market 2>&1 | tail -2
+            # 拷入根目录(跳过.git和版本文件)
+            cp -r /tmp/up_market/. . 2>/dev/null || true
+            rm -rf .git 2>/dev/null || true
+            # 放回保留目录
+            cp -r /tmp/keep/.github . 2>/dev/null || true
+            cp -r /tmp/keep/yuyu-bot . 2>/dev/null || true
+            echo "$LATEST" > .market-version
+            git add -A
+            git -c user.name="xZCzdf" -c user.email="xZCzdf@users.noreply.github.com" commit -m "sync: yuyu-plugin-market $LATEST" 2>/dev/null || echo "[market] 无变化"
+          fi
 
-      - name: Get versions
-        id: versions
+      # ========== 同步 yuyu-bot (子目录 yuyu-bot/) ==========
+      - name: Sync yuyu-bot
         run: |
-          UPSTREAM=$(git ls-remote --tags https://fan-geo.com/plugins-git/yuyu-plugin-market.git | grep -v '\^{}' | awk '{print $2}' | sed 's#refs/tags/##' | sort -V | tail -1)
-          LOCAL=$(git describe --tags --abbrev=0 2>/dev/null || echo "none")
-          echo "upstream=$UPSTREAM" >> "$GITHUB_OUTPUT"
-          echo "local=$LOCAL" >> "$GITHUB_OUTPUT"
-          echo "上游: $UPSTREAM / 本地: $LOCAL"
+          set -e
+          UPSTREAM="https://fan-geo.com/plugins-git/yuyu-bot.git"
+          LATEST=$(git ls-remote --tags "$UPSTREAM" | grep -v '\^{}' | awk '{print $2}' | sed 's#refs/tags/##' | sort -V | tail -1)
+          echo "== [bot] 上游最新: $LATEST =="
+          if [ -f .bot-version ] && [ "$(cat .bot-version)" = "$LATEST" ]; then
+            echo "[bot] 已是最新 $LATEST, 跳过"
+          else
+            echo "[bot] 同步 $LATEST..."
+            mkdir -p yuyu-bot
+            find yuyu-bot -mindepth 1 -delete 2>/dev/null || true
+            rm -rf /tmp/up_bot && git clone --depth 1 --branch "$LATEST" "$UPSTREAM" /tmp/up_bot 2>&1 | tail -2
+            cp -r /tmp/up_bot/. yuyu-bot/ 2>/dev/null || true
+            rm -rf yuyu-bot/.git 2>/dev/null || true
+            echo "$LATEST" > .bot-version
+            git add -A
+            git -c user.name="xZCzdf" -c user.email="xZCzdf@users.noreply.github.com" commit -m "sync: yuyu-bot $LATEST" 2>/dev/null || echo "[bot] 无变化"
+          fi
 
-      - name: Sync if newer
-        if: steps.versions.outputs.upstream != steps.versions.outputs.local
+      - name: Push to main
         run: |
-          UPSTREAM="${{ steps.versions.outputs.upstream }}"
-          echo "发现新版本: $UPSTREAM, 开始同步..."
-          git checkout -f "refs/tags/$UPSTREAM" 2>&1 | tail -2 || git checkout -f "upstream/$UPSTREAM" 2>&1 | tail -2
-          # 推回 main（保留源码+workflow）
-          git checkout -B main
-          git push origin main --force
-          git push origin "refs/tags/$UPSTREAM" --tags
-          echo "同步完成: 本地 -> $UPSTREAM"
+          if [ -n "$(git status --porcelain)" ]; then
+            git push origin main
+            echo "已推送更新"
+          else
+            echo "无变更, 无需推送"
+          fi

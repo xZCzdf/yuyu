@@ -2,7 +2,7 @@ name: auto-sync-upstream
 
 on:
   schedule:
-    - cron: '17 */6 * * *'   # 每 6 小时一次（错峰分钟）
+    - cron: '*/30 * * * *'   # 每 30 分钟一次
   workflow_dispatch:          # 也支持手动触发
 
 permissions:

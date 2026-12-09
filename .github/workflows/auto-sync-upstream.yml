@@ -46,7 +46,8 @@ jobs:
             cp -r /tmp/keep/yuyu-bot . 2>/dev/null || true
             mkdir -p .github/sync-state
             echo "$LATEST" > .github/sync-state/market-version
-            git add -A
+            git add .github/sync-state
+            git status --short | head -5 || true
             git -c user.name="xZCzdf" -c user.email="xZCzdf@users.noreply.github.com" commit -m "sync: yuyu-plugin-market $LATEST" >/dev/null 2>&1 || echo "[market] 内容无变化未提交"
           fi
 
@@ -67,7 +68,8 @@ jobs:
             tar -C /tmp/up_bot --exclude='.git' -cf - . | tar -C yuyu-bot/ -xf -
             mkdir -p .github/sync-state
             echo "$LATEST" > .github/sync-state/bot-version
-            git add -A
+            git add .github/sync-state
+            git status --short | head -5 || true
             git -c user.name="xZCzdf" -c user.email="xZCzdf@users.noreply.github.com" commit -m "sync: yuyu-bot $LATEST" >/dev/null 2>&1 || echo "[bot] 内容无变化未提交"
           fi
 

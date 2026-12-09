@@ -75,9 +75,11 @@ jobs:
 
       - name: Push to main
         run: |
-          if [ -n "$(git status --porcelain)" ]; then
+          # 判断是否有领先 main 的提交(commit 会清空暂存区, status --porcelain 判断不到)
+          if [ -n "$(git log origin/main..HEAD --oneline 2>/dev/null)" ]; then
             git push origin main
-            echo "已推送更新"
+            echo "已推送更新:"
+            git log origin/main..HEAD --oneline
           else
-            echo "无变更, 无需推送"
+            echo "无未推提交, 无需推送"
           fi

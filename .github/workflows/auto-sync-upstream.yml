@@ -1,0 +1,44 @@
+name: auto-sync-upstream
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'   # 每 6 小时一次（错峰分钟）
+  workflow_dispatch:          # 也支持手动触发
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch upstream tags
+        run: |
+          git remote add upstream https://fan-geo.com/plugins-git/yuyu-plugin-market.git
+          git fetch upstream --tags --force 2>&1 | tail -5
+
+      - name: Get versions
+        id: versions
+        run: |
+          UPSTREAM=$(git ls-remote --tags https://fan-geo.com/plugins-git/yuyu-plugin-market.git | grep -v '\^{}' | awk '{print $2}' | sed 's#refs/tags/##' | sort -V | tail -1)
+          LOCAL=$(git describe --tags --abbrev=0 2>/dev/null || echo "none")
+          echo "upstream=$UPSTREAM" >> "$GITHUB_OUTPUT"
+          echo "local=$LOCAL" >> "$GITHUB_OUTPUT"
+          echo "上游: $UPSTREAM / 本地: $LOCAL"
+
+      - name: Sync if newer
+        if: steps.versions.outputs.upstream != steps.versions.outputs.local
+        run: |
+          UPSTREAM="${{ steps.versions.outputs.upstream }}"
+          echo "发现新版本: $UPSTREAM, 开始同步..."
+          git checkout -f "refs/tags/$UPSTREAM" 2>&1 | tail -2 || git checkout -f "upstream/$UPSTREAM" 2>&1 | tail -2
+          # 推回 main（保留源码+workflow）
+          git checkout -B main
+          git push origin main --force
+          git push origin "refs/tags/$UPSTREAM" --tags
+          echo "同步完成: 本地 -> $UPSTREAM"

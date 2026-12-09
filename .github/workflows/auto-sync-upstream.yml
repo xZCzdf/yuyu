@@ -38,7 +38,8 @@ jobs:
             # 浅克隆上游到临时目录
             rm -rf /tmp/up_market && git clone --depth 1 --branch "$LATEST" "$UPSTREAM" /tmp/up_market 2>&1 | tail -2
             # 拷入根目录(跳过.git和版本文件)
-            cp -r /tmp/up_market/. . 2>/dev/null || true
+            # 拷文件(排除 .git)
+            tar -C /tmp/up_market --exclude='.git' -cf - . | tar -C . -xf -
             rm -rf .git 2>/dev/null || true
             # 放回保留目录
             cp -r /tmp/keep/.github . 2>/dev/null || true
@@ -62,7 +63,7 @@ jobs:
             mkdir -p yuyu-bot
             find yuyu-bot -mindepth 1 -delete 2>/dev/null || true
             rm -rf /tmp/up_bot && git clone --depth 1 --branch "$LATEST" "$UPSTREAM" /tmp/up_bot 2>&1 | tail -2
-            cp -r /tmp/up_bot/. yuyu-bot/ 2>/dev/null || true
+            tar -C /tmp/up_bot --exclude='.git' -cf - . | tar -C yuyu-bot/ -xf -
             rm -rf yuyu-bot/.git 2>/dev/null || true
             echo "$LATEST" > .bot-version
             git add -A

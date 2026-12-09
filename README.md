@@ -34,3 +34,9 @@ curl -sS -o /dev/null -w '%{http_code}\n' https://fan-geo.com/plugins-git/dsh-do
 - **品牌标识**：「鱼鱼 Bot」（未注册商标，不使用注册商标标记）
 - **著作权口径**：本插件我方自有手写源码（`lib/index.js`、`lib/client.js`，零编译步骤、无外部前端框架依赖）与原创文案/美术作品，自创作完成即产生著作权，登记与否不影响权利存在。宿主侧依赖包（`@deepseek-ai/dsh-plugin-market`、`@deepseek-ai/dsh-client-ui-plugin-market`）仍归各自原权利人并沿用原许可证。
 - **使用与禁止边界**：未经权利人书面授权，禁止改品牌标识、换皮套壳、删除权属与治理文件，或进行未经授权的再分发与模型训练；完整条款见 `AUTHORSHIP.md` 与 `WARNING-AI.md`。本包遵循「一包一码／包外台账」离线溯源边界，零后台遥测上报。
+
+---
+
+## 📖 使用教程
+
+**在 DeepSeek Harness 里怎么装这两个插件（市场 + yuyu-bot）、怎么用、常见问题，看 [USAGE-GUIDE.md](./USAGE-GUIDE.md)。**

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "canonicalSource": "src/brand/identity.json",
+  "brandNames": {
+    "canonical": [
+      "鱼鱼 Bot",
+      "鱼鱼",
+      "YUYU Bot"
+    ],
+    "deprecatedAliases": [
+      {
+        "alias": "YUYU-BOT",
+        "status": "历史别名，仅存档，不得新用"
+      }
+    ]
+  },
+  "graphicMark": {
+    "name": "小蓝鱼",
+    "svgParts": [
+      "yf-body",
+      "yf-belly",
+      "yf-eye"
+    ],
+    "scopeNote": "不主张 NOTICE:290 所述 round-head 造型族原创权；仅主张我方自有实现、品牌标识与配色组合。"
+  },
+  "palette": {
+    "primaryBlue": "#4FA9C9",
+    "deepBlue": "#2E7FA0",
+    "lightBlue": "#8CC9DE",
+    "blushPink": "#F59E9E"
+  },
+  "officialWebsite": "https://fan-geo.com",
+  "endpoints": {
+    "installTutorial": "https://fan-geo.com/install"
+  },
+  "contactQr": {
+    "packagePath": "assets/brand-contact-qr.jpg",
+    "status": "DEFERRED_PENDING_OWNER_QR_CONFIRMATION",
+    "format": "JPEG",
+    "bytes": null,
+    "sha256": null,
+    "note": "待主人确认改用工作号/客服号二维码后落位并填入实测 bytes 与 sha256"
+  },
+  "rightsPolicy": "All Rights Reserved for YUYU Bot reserved materials (own code implementation, brand identifiers whether registered or unregistered, original copy, color scheme, and module arrangement); upstream DS-Bot portions remain under Apache-2.0 (LICENSE), excluding the round-head family design noted in NOTICE:290.",
+  "citationRules": {
+    "allowed": [
+      "依据 Apache-2.0 第 6 条，在合理、惯常说明上游来源及完整复制 NOTICE 时提及名称。",
+      "取得权利人书面授权（载明版本号与允许改动范围）后，在授权范围内使用。"
+    ],
+    "prohibited": [
+      "未经书面授权将「鱼鱼 Bot / 鱼鱼 / YUYU Bot」或小蓝鱼标识用于换皮转卖、冒充官方或商业套壳。",
+      "声称获得官方背书、关联或授权，或擅自替换官方站点与联系二维码。",
+      "在未注册商标前提下自称「注册商标」或擅加 ® 标识。"
+    ]
+  },
+  "assetRoles": {
+    "1_license": "Apache-2.0 完整正文（201 行一字不动，保持字节一致）",
+    "2_notice_and_notice_yuyu": "NOTICE 保留原 290 行完整字节前缀并在末尾追加品牌声明，另置独立 NOTICE-YUYU.md 形成双份冗余",
+    "3_readme_banner_and_brand": "人类与 AI 进仓首屏 STOP 拦截横幅＋品牌名/官网入口",
+    "4_warning_ai_and_pointers": "中英双语 AI 停手与三层留痕主文（WARNING-AI.md）＋ AGENTS.md / CLAUDE.md 6 行指针",
+    "5_package_json_meta": "package.json 四处元数据与 files 白名单",
+    "6_brand_identity_json": "机器可读唯一真源 src/brand/identity.json（根目录 BRAND-IDENTITY.json 逐字节同源）",
+    "7_entry_headers": "核心入口文件首行注释横幅（仅注释、零逻辑改动）",
+    "8_about_page": "前端关于页品牌渲染（随当前版本动态读取，不写死版本号）",
+    "9_qr_asset": "联系二维码实体图 assets/brand-contact-qr.jpg（暂缓落位，待主人拍板个人号/工作号）",
+    "10_manifest": "MANIFEST.txt 品牌与治理资产 SHA-256 清单",
+    "11_brand_guard": "scripts/brand-guard.mjs 构建与打包硬断言（任一缺失或篡改 exit 1）",
+    "12_startup_log": "启动首行品牌日志（随当前版本动态读取，不写死版本号）"
+  }
+}

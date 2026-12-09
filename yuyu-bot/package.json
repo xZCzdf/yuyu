@@ -1,0 +1,131 @@
+{
+  "name": "yuyu-bot",
+  "version": "7.0.12",
+  "description": "鱼鱼 Bot (YUYU Bot): a team of long-lived Bots for DeepSeek Harness — Official: https://fan-geo.com",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "deepseek",
+    "bot",
+    "multi-agent",
+    "agents"
+  ],
+  "homepage": "https://fan-geo.com",
+  "bugs": {
+    "url": "https://github.com/Fei2411/DS-Bot/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://fan-geo.com/plugins-git/yuyu-bot.git"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./web-search": "./web-search.js",
+    "./package.json": "./package.json",
+    "./locale/*": "./locale/*",
+    "./web-search/locale/*": "./locale/web-search/*"
+  },
+  "files": [
+    "index.js",
+    "package.json",
+    "src/host/",
+    "src/shared/",
+    "src/office/",
+    "client.js",
+    "link.js",
+    "office.js",
+    "web-search.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "locale/*.json",
+    "locale/web-search/*.json",
+    "NOTICE",
+    "seed/",
+    "NOTICE-YUYU.md",
+    "WARNING-AI.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "BRAND-IDENTITY.json",
+    "src/brand/",
+    "assets/",
+    "MANIFEST.txt",
+    "FINGERPRINT.txt"
+  ],
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*",
+    "@deepseek-ai/dsh-llm": "*",
+    "@deepseek-ai/dsh-scope": "*",
+    "@deepseek-ai/dsh-tools": "*",
+    "@deepseek-ai/dsh-typert-protocol": "*",
+    "@deepseek-ai/dsh-web": "*"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-llm": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-scope": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-typert-protocol": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-web": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "client": {
+      "platform": "web"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "devDependencies": {
+    "@xmldom/xmldom": "0.9.12",
+    "esbuild": "0.28.2",
+    "qrcode-generator": "2.0.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "deep-view": "0.1.2",
+    "imapflow": "2.9.1",
+    "jpeg-js": "0.4.4",
+    "mailparser": "3.12.4",
+    "nodemailer": "10.2.1",
+    "playwright-core": "1.64.1",
+    "pngjs": "7.0.0",
+    "ws": "8.18.3",
+    "dsh-agy-link": "0.6.134",
+    "qrcode": "^1.5.4",
+    "dsh-help-me-to-ask": "1.0.5"
+  },
+  "author": "YUYU Bot Team (https://fan-geo.com)",
+  "bundledDependencies": [
+    "dsh-agy-link",
+    "qrcode",
+    "dsh-help-me-to-ask"
+  ],
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "lint": "node scripts/lint.mjs",
+    "harness": "npm install --prefix dev/harness --legacy-peer-deps=false --no-package-lock --no-fund --no-audit",
+    "check": "sh dev/check.sh",
+    "brand:guard": "node scripts/brand-guard.mjs",
+    "pack:fingerprint": "node scripts/pack-with-fingerprint.mjs"
+  }
+}
